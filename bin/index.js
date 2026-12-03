@@ -49,7 +49,6 @@ async function main() {
   mkdirSync(dir, { recursive: true });
 
   console.log("");
-  console.log(kleur.dim("  ↓ downloading latest passionfruit release..."));
   await downloadTemplate(dir);
 
   resetProjectMetadata(dir, basename(dir));
@@ -97,19 +96,23 @@ function resetProjectMetadata(dir, projectName) {
 }
 
 async function downloadTemplate(dir) {
-  const tarballUrl = `https://api.github.com/repos/${TEMPLATE_REPO}/tarball`;
-  const res = await fetch(tarballUrl, {
-    headers: { "User-Agent": "create-passionfruit" },
-    redirect: "follow",
-  });
+  const headers = { "User-Agent": "create-passionfruit" };
 
-  if (!res.ok || !res.body) {
-    console.log(kleur.red(`  ✗ Failed to download template: HTTP ${res.status}`));
-    rmSync(dir, { recursive: true, force: true });
-    process.exit(1);
-  }
+  const latest = await fetch(`https://api.github.com/repos/${TEMPLATE_REPO}/releases/latest`, { headers });
+  if (!latest.ok) fail(dir, `Failed to find the latest release: HTTP ${latest.status}`);
+  const { tag_name, tarball_url } = await latest.json();
+
+  console.log(kleur.dim(`  ↓ downloading passionfruit ${tag_name}...`));
+  const res = await fetch(tarball_url, { headers });
+  if (!res.ok || !res.body) fail(dir, `Failed to download template: HTTP ${res.status}`);
 
   await tar.x({ input: res.body, cwd: dir, strip: 1 });
+}
+
+function fail(dir, message) {
+  console.log(kleur.red(`  ✗ ${message}`));
+  rmSync(dir, { recursive: true, force: true });
+  process.exit(1);
 }
 
 function run(cmd, args, cwd, { allowFail = false } = {}) {
