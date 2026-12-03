@@ -1,6 +1,6 @@
 {
   "name": "create-passionfruit",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Scaffold a passionfruit website — bilingual marketing sites with Claude Code.",
   "type": "module",
   "packageManager": "pnpm@12.25.1",

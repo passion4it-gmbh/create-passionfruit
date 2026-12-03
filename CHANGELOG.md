@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/passion4it-gmbh/create-passionfruit/compare/create-passionfruit-v0.2.2...create-passionfruit-v0.2.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** update tar to v8, require Node &gt;=24 ([#16](https://github.com/passion4it-gmbh/create-passionfruit/issues/16)) ([24b5dc8](https://github.com/passion4it-gmbh/create-passionfruit/commit/24b5dc857201e636e5af518372857c66e443746e))
+
 ## [0.2.2](https://github.com/passion4it-gmbh/create-passionfruit/compare/create-passionfruit-v0.2.1...create-passionfruit-v0.2.2) (2026-05-28)
 
 
