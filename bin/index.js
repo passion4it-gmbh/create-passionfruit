@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, basename, join } from "node:path";
+import { resolve, basename, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import * as tar from "tar";
 import prompts from "prompts";
@@ -46,10 +46,10 @@ async function main() {
 
   if (!confirm) process.exit(0);
 
-  mkdirSync(dir, { recursive: true });
+  if (!existsSync(dirname(dir))) mkdirSync(dirname(dir), { recursive: true });
+  mkdirSync(dir); // non-recursive: EEXIST if it appeared while the prompt was open
 
   console.log("");
-  console.log(kleur.dim("  ↓ downloading latest passionfruit release..."));
   await downloadTemplate(dir);
 
   resetProjectMetadata(dir, basename(dir));
@@ -97,19 +97,22 @@ function resetProjectMetadata(dir, projectName) {
 }
 
 async function downloadTemplate(dir) {
-  const tarballUrl = `https://api.github.com/repos/${TEMPLATE_REPO}/tarball`;
-  const res = await fetch(tarballUrl, {
-    headers: { "User-Agent": "create-passionfruit" },
-    redirect: "follow",
-  });
+  const headers = { "User-Agent": "create-passionfruit" };
 
-  if (!res.ok || !res.body) {
-    console.log(kleur.red(`  ✗ Failed to download template: HTTP ${res.status}`));
+  try {
+    const latest = await fetch(`https://api.github.com/repos/${TEMPLATE_REPO}/releases/latest`, { headers });
+    if (!latest.ok) throw new Error(`Failed to find the latest release: HTTP ${latest.status}`);
+    const { tag_name, tarball_url } = await latest.json();
+
+    console.log(kleur.dim(`  ↓ downloading passionfruit ${tag_name}...`));
+    const res = await fetch(tarball_url, { headers });
+    if (!res.ok || !res.body) throw new Error(`Failed to download template: HTTP ${res.status}`);
+
+    await tar.x({ input: res.body, cwd: dir, strip: 1 });
+  } catch (err) {
     rmSync(dir, { recursive: true, force: true });
-    process.exit(1);
+    throw err;
   }
-
-  await tar.x({ input: res.body, cwd: dir, strip: 1 });
 }
 
 function run(cmd, args, cwd, { allowFail = false } = {}) {
