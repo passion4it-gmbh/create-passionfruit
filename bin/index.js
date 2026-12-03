@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, basename, dirname, join } from "node:path";
+import { resolve, basename, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import * as tar from "tar";
 import prompts from "prompts";
@@ -46,8 +46,8 @@ async function main() {
 
   if (!confirm) process.exit(0);
 
-  mkdirSync(dirname(dir), { recursive: true });
-  mkdirSync(dir); // fails if it appeared during the prompt, so cleanup never deletes foreign files
+  // undefined means dir already existed: it appeared while the prompt was open, so don't adopt it
+  if (!mkdirSync(dir, { recursive: true })) throw new Error(`${basename(dir)} already exists`);
 
   console.log("");
   await downloadTemplate(dir);
@@ -110,9 +110,8 @@ async function downloadTemplate(dir) {
 
     await tar.x({ input: res.body, cwd: dir, strip: 1 });
   } catch (err) {
-    console.log(kleur.red(`  ✗ ${err.message}`));
     rmSync(dir, { recursive: true, force: true });
-    process.exit(1);
+    throw err;
   }
 }
 
