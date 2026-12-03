@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, basename, join } from "node:path";
+import { resolve, basename, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import * as tar from "tar";
 import prompts from "prompts";
@@ -46,8 +46,8 @@ async function main() {
 
   if (!confirm) process.exit(0);
 
-  // undefined means dir already existed: it appeared while the prompt was open, so don't adopt it
-  if (!mkdirSync(dir, { recursive: true })) throw new Error(`${basename(dir)} already exists`);
+  if (!existsSync(dirname(dir))) mkdirSync(dirname(dir), { recursive: true });
+  mkdirSync(dir); // non-recursive: EEXIST if it appeared while the prompt was open
 
   console.log("");
   await downloadTemplate(dir);
