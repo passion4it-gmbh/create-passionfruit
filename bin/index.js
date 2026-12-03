@@ -2,8 +2,6 @@
 import { existsSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve, basename, join } from "node:path";
 import { spawnSync } from "node:child_process";
-import { pipeline } from "node:stream/promises";
-import { Readable } from "node:stream";
 import * as tar from "tar";
 import prompts from "prompts";
 import kleur from "kleur";
@@ -111,10 +109,7 @@ async function downloadTemplate(dir) {
     process.exit(1);
   }
 
-  await pipeline(
-    Readable.fromWeb(res.body),
-    tar.x({ cwd: dir, strip: 1 }),
-  );
+  await tar.x({ input: res.body, cwd: dir, strip: 1 });
 }
 
 function run(cmd, args, cwd, { allowFail = false } = {}) {
