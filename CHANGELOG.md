@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.4](https://github.com/passion4it-gmbh/create-passionfruit/compare/create-passionfruit-v0.2.3...create-passionfruit-v0.2.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **scaffold:** download the latest passionfruit release, not main ([#21](https://github.com/passion4it-gmbh/create-passionfruit/issues/21)) ([6358448](https://github.com/passion4it-gmbh/create-passionfruit/commit/63584486b54ef85de7389259e4e318e0e69201f3))
+
 ## [0.2.3](https://github.com/passion4it-gmbh/create-passionfruit/compare/create-passionfruit-v0.2.2...create-passionfruit-v0.2.3) (2026-12-03)
 
 
