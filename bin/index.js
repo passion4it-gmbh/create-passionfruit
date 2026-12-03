@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { existsSync, mkdirSync, rmSync, readFileSync, writeFileSync } from "node:fs";
-import { resolve, basename, join } from "node:path";
+import { resolve, basename, dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import * as tar from "tar";
 import prompts from "prompts";
@@ -46,7 +46,8 @@ async function main() {
 
   if (!confirm) process.exit(0);
 
-  mkdirSync(dir, { recursive: true });
+  mkdirSync(dirname(dir), { recursive: true });
+  mkdirSync(dir); // fails if it appeared during the prompt, so cleanup never deletes foreign files
 
   console.log("");
   await downloadTemplate(dir);
