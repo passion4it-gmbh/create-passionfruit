@@ -193,7 +193,7 @@ importers:
         version: 2.4.2
       tar:
         specifier: ^8.0.5
-        version: 8.0.5
+        version: 8.1.5
 
 packages:
 
@@ -212,8 +212,8 @@ packages:
   sisteransi@1.0.5:
     resolution: {integrity: sha512-bLGGlR1QxBcynn2d5YmDX4MGjlZvy2MRBDRNHLJ8VI6l6+9FUiyTFNJ0IveOSP0bcXgVDPRcfGqA0pjaqUpfVg==}
 
-  tar@8.0.5:
-    resolution: {integrity: sha512-iYroSHv/iVs5Bfy7uXCZVTye64oecqEETP3jvxksDcJlf8E3hreHYyhT+Qu7b+JgniditLaQbk4ZujNAnPEX9w==}
+  tar@8.1.5:
+    resolution: {integrity: sha512-59kJNNa8gqGzB/R+qFijxZx6HY0ItDoEutkEG9BY00b4vbJ9F3QdP4jLg9LkP6sG0fPSBL9wVSCrEhFRHEbjaA==}
     engines: {node: '>=22'}
 
 snapshots:
@@ -229,4 +229,4 @@ snapshots:
 
   sisteransi@1.0.5: {}
 
-  tar@8.0.5: {}
+  tar@8.1.5: {}
