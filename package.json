@@ -3,7 +3,7 @@
   "version": "0.2.4",
   "description": "Scaffold a passionfruit website — bilingual marketing sites with Claude Code.",
   "type": "module",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.28.0",
   "bin": {
     "create-passionfruit": "./bin/index.js"
   },
